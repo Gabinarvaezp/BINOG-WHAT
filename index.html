@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo Navideño WhatsApp</title>
+<meta name="claude:search" content="Lista de envío de invitaciones por WhatsApp para el Bingo Navideño. Cada participante tiene un botón que abre WhatsApp con el mensaje personalizado con su nombre y código BMS, y una casilla para marcarlo como enviado. Estilo limpio en rojo navideño con acento verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, festive but calm — a send-list tool for one afternoon
+   IDEA: the invitation card's red tile grid turned into a mailing checklist
+   PICTURE: the list itself, with progress counter and big send buttons
+   COLOUR and TYPE: TP red #b8193a, teal #00a88e, soft white; Nunito Sans
+   LAYOUT: red header band with progress, message editor, then the list */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3f3,#161012);--card:light-dark(#fff,#221a1c);--ink:light-dark(#1f1416,#f3eced);--mute:light-dark(#6d5f62,#b3a5a8);--line:light-dark(#e8dfe0,#3a2e31);--red:#b8193a;--teal:#00a88e;--tealk:light-dark(#00806c,#3fd1b8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+button,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--red);color:#fff}
+.hd h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+.hd p{margin:0;opacity:.9;max-width:60ch}
+.prog{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.bar{flex:1 1 260px;height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
+.count{font-weight:800;font-size:22px;white-space:nowrap}
+</style>
+<header class="band hd"><div class="wrap">
+  <h1>Bingo Navideño · envío por WhatsApp</h1>
+  <p>11 de diciembre, 11:00 a. m. a 1:00 p. m. Toca “Enviar” en cada persona: se abre WhatsApp con el mensaje listo, con su nombre y su código BMS. Luego marca la casilla.</p>
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 0 enviados</span></div>
+</div></header>
+
+<style>
+.msg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:760px){.msg{grid-template-columns:1fr}}
+.msg h2{font-size:20px;margin:0 0 8px}
+.msg textarea{width:100%;min-height:330px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;line-height:1.5;resize:vertical}
+.msg textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.hint code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px}
+.prev{background:#e5ddd5;border-radius:14px;padding:16px;color:#111}
+:root[data-theme=dark] .prev{background:#0b141a;color:#e9edef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .prev{background:#0b141a;color:#e9edef}}
+.bub{background:#d9fdd3;border-radius:10px 0 10px 10px;padding:10px 12px;white-space:pre-wrap;font-size:14.5px;line-height:1.45;margin-left:auto;max-width:100%;box-shadow:0 1px 1px rgba(0,0,0,.12);overflow-wrap:anywhere}
+:root[data-theme=dark] .bub{background:#005c4b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bub{background:#005c4b}}
+.prevl{font-size:13px;color:var(--mute);margin:0 0 6px}
+.reset{margin-top:10px;background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+</style>
+<style>
+.paste{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.paste h2{font-size:20px;margin:0 0 4px}
+.paste p{margin:0 0 10px;color:var(--mute);font-size:14px}
+.paste textarea{width:100%;min-height:120px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px;white-space:pre;overflow:auto}
+.paste button{margin-top:10px;min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:800;cursor:pointer}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
+.send.mail{background:var(--red)}
+</style>
+<section class="band" style="padding-bottom:0"><div class="wrap paste">
+  <h2>Lista de participantes</h2>
+  <p>Copia las filas desde Excel o Google Sheets (Nombre, Correo, BMS, Teléfono, Asignación) y pégalas aquí. La lista se guarda solo en este navegador; no queda publicada en GitHub.</p>
+  <textarea id="raw" spellcheck="false" placeholder="Pega aquí las filas copiadas de la hoja"></textarea>
+  <button type="button" id="loadList">Cargar lista</button>
+</div></section>
+
+<section class="band"><div class="wrap msg">
+  <div>
+    <h2>Mensaje</h2>
+    <textarea id="tpl" spellcheck="false"></textarea>
+    <p class="hint">Se reemplazan automáticamente <code>{nombre}</code> (primer nombre) y <code>{bms}</code>. Los cambios se aplican a todos los botones.</p>
+    <button class="reset" id="resetTpl" type="button">Restaurar mensaje original</button>
+  </div>
+  <div>
+    <p class="prevl" id="prevFor">Vista previa</p>
+    <div class="prev"><div class="bub" id="bub"></div></div>
+  </div>
+</div></section>
+
+<style>
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:opacity .2s}
+.row.done{opacity:.55}
+.row.done .nm{text-decoration:line-through}
+.ck{width:26px;height:26px;accent-color:var(--teal);cursor:pointer;margin:0 auto;display:block}
+.nm{font-weight:700;line-height:1.25}
+.meta{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta span{white-space:nowrap}
+.send{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:var(--teal);color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.send:hover{filter:brightness(1.07)}
+.send:focus-visible,.ck:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.nophone{font-size:14px;color:var(--red);font-weight:700;text-align:right;max-width:150px;line-height:1.3}
+.copy{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;font-weight:600}
+.acts{display:flex;gap:8px;align-items:center;justify-content:flex-end}
+@media(max-width:560px){.row{grid-template-columns:36px minmax(0,1fr)}.acts{grid-column:1/-1;justify-content:stretch}.send,.copy{flex:1}.nophone{max-width:none;text-align:left}}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.toolbar h2{font-size:20px;margin:0}
+.toolbar button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="toolbar"><h2>Participantes</h2><button type="button" id="clearAll">Desmarcar todos</button></div>
+  <div class="list" id="list"></div>
+</div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+let P=[];
+const DEF=`¡Hola, {nombre}!
+
+¡Ho, ho, ho! 🎅✨ ¡Papá Noel te eligió! Fuiste seleccionado(a) para nuestro Bingo Navideño y los premios ya están listos 🎁🎄
+
+📅 Fecha: 11 de diciembre
+⏰ Hora: 11:00 a. m. a 1:00 p. m.
+💻 Conéctate aquí (Meet): https://meet.google.com/wzn-fyee-zas
+
+🎟️ Descarga tu cartón antes del evento: https://bingo.dbaroneventos.com/bingov2/tp-bingo/
+⚠️ ¡Clave! Ingresa con tu código BMS (*{bms}*) y descarga tu cartón antes del 11 de diciembre.
+
+¡Alista tu suerte y nos vemos en el bingo! 🎉🍀`;
+const K='tp-bingo-wa-gh-v1';
+const cap=s=>s.trim().toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={sent:{},tpl:DEF,raw:''};
+try{const r=JSON.parse(localStorage.getItem(K)||'null');if(r)st={sent:r.sent||{},tpl:r.tpl||DEF,raw:r.raw||''}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const tpl=document.getElementById('tpl'),list=document.getElementById('list'),bub=document.getElementById('bub'),toast=document.getElementById('toast');
+tpl.value=st.tpl;
+const rawEl=document.getElementById('raw');
+function parse(t){return t.split(/\r?\n/).map(l=>l.split('\t').map(x=>x.trim())).filter(c=>c.length>=3&&c[0]&&!/^nombre/i.test(c[0])).map(c=>{const ph=(c[3]||'').replace(/\D/g,'').replace(/^57(?=\d{10}$)/,'');return [c[0],c[2]||'',ph,c[1]||'']})}
+rawEl.value=st.raw;P=parse(st.raw);
+const msgFor=p=>tpl.value.split('{nombre}').join(cap(p[0]).split(' ')[0]).split('{bms}').join(p[1]);
+const mail=p=>'mailto:'+p[3].trim()+'?subject='+encodeURIComponent('¡Papá Noel te eligió! Bingo Navideño TP - 11 de diciembre')+'&body='+encodeURIComponent(msgFor(p));
+const link=p=>'https://wa.me/57'+p[2]+'?text='+encodeURIComponent(msgFor(p));
+function render(){
+  if(!P.length){list.innerHTML='<p class="empty">Pega la lista arriba para ver a los participantes.</p>';prog();return}
+  list.innerHTML=P.map((p,i)=>{
+    const done=!!st.sent[p[1]],n=cap(p[0]);
+    const act=p[2]
+      ?`<a class="send" href="${esc(link(p))}" target="_blank" rel="noopener" data-i="${i}">Enviar</a>`
+      :`<span class="nophone">Sin teléfono</span>${p[3]?`<a class="send mail" href="${esc(mail(p))}" data-i="${i}">Enviar correo</a>`:''}<button class="copy" type="button" data-c="${i}">Copiar</button>`;
+    return `<div class="row${done?' done':''}"><input type="checkbox" class="ck" data-k="${esc(p[1])}" aria-label="Marcar ${esc(n)} como enviado"${done?' checked':''}><div><div class="nm">${esc(n)}</div><div class="meta"><span>BMS ${esc(p[1])}</span><span>${p[2]?esc(p[2].replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')):esc(p[3]||'—')}</span></div></div><div class="acts">${act}</div></div>`;
+  }).join('');
+  prog();
+}
+function prog(){
+  const tot=P.length||1,d=P.filter(p=>st.sent[p[1]]).length;
+  document.getElementById('count').textContent=d+' / '+P.length+' enviados';
+  document.getElementById('barFill').style.width=(d/tot*100)+'%';
+}
+function preview(){if(!P.length){bub.textContent=tpl.value;document.getElementById('prevFor').textContent='Vista previa';return}bub.textContent=msgFor(P[0]);document.getElementById('prevFor').textContent='Vista previa (así le llega a '+cap(P[0][0]).split(' ')[0]+')'}
+function flash(t){toast.textContent=t;toast.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>toast.classList.remove('on'),1800)}
+list.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)st.sent[k]=1;else delete st.sent[k];save();e.target.closest('.row').classList.toggle('done',e.target.checked);prog()});
+list.addEventListener('click',e=>{
+  const a=e.target.closest('.send');
+  if(a){const p=P[+a.dataset.i];st.sent[p[1]]=1;save();setTimeout(render,400);return}
+  const c=e.target.closest('.copy');
+  if(c){const p=P[+c.dataset.c];navigator.clipboard.writeText(msgFor(p)).then(()=>flash('Mensaje copiado'),()=>flash('No se pudo copiar'))}
+});
+let tm;tpl.addEventListener('input',()=>{st.tpl=tpl.value;save();preview();clearTimeout(tm);tm=setTimeout(render,250)});
+document.getElementById('resetTpl').addEventListener('click',()=>{tpl.value=DEF;st.tpl=DEF;save();preview();render();flash('Mensaje restaurado')});
+document.getElementById('loadList').addEventListener('click',()=>{st.raw=rawEl.value;P=parse(st.raw);save();preview();render();flash(P.length+' participantes cargados')});
+document.getElementById('clearAll').addEventListener('click',()=>{st.sent={};save();render()});
+preview();render();
+}
+</script>
+</body>
+</html>
