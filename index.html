@@ -40,7 +40,7 @@ button,textarea{font:inherit}
 </style>
 <header class="band hd"><div class="wrap hgrid"><div>
   <h1>Bingo Navideño · envío por WhatsApp</h1>
-  <p>11 de diciembre, 11:00 a. m. a 1:00 p. m. Toca “Enviar” en cada persona: se abre WhatsApp con el mensaje listo, con su nombre, su código BMS y el link de la invitación, que se ve con la imagen. Si además quieres mandar la imagen sola, usa “Copiar imagen” y pégala en el chat (Ctrl+V).</p>
+  <p>11 de diciembre, 11:00 a. m. a 1:00 p. m. Toca “WhatsApp” en cada persona (o “Correo” si no tiene WhatsApp): se abre el chat o el correo con el mensaje listo, con su nombre, su código BMS y el link de la invitación, que se ve con la imagen. Si además quieres mandar la imagen sola, usa “Copiar imagen” y pégala en el chat (Ctrl+V).</p>
   <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 0 enviados</span></div>
 </div><aside><img class="inv" src="invitacion.jpg" alt="Invitación al Bingo Navideño"><button class="ibtn" type="button" id="copyImg">Copiar imagen</button></aside>
 </div></header>
@@ -146,15 +146,15 @@ const rawEl=document.getElementById('raw');
 function parse(t){return t.split(/\r?\n/).map(l=>l.split('\t').map(x=>x.trim())).filter(c=>c.length>=3&&c[0]&&!/^nombre/i.test(c[0])).map(c=>{const ph=(c[3]||'').replace(/\D/g,'').replace(/^57(?=\d{10}$)/,'');return [c[0],c[2]||'',ph,c[1]||'']})}
 rawEl.value=st.raw;P=parse(st.raw);
 const msgFor=p=>tpl.value.split('{nombre}').join(cap(p[0]).split(' ')[0]).split('{bms}').join(p[1]);
-const mail=p=>'mailto:'+p[3].trim()+'?subject='+encodeURIComponent('¡Papá Noel te eligió! Bingo Navideño TP - 11 de diciembre')+'&body='+encodeURIComponent(msgFor(p));
+const mail=p=>'mailto:'+p[3].trim()+'?subject='+encodeURIComponent('¡Papá Noel te eligió! Bingo Navideño TP - 11 de diciembre')+'&body='+encodeURIComponent(msgFor(p).replace(/\*/g,''));
 const link=p=>'https://wa.me/57'+p[2]+'?text='+encodeURIComponent(msgFor(p));
 function render(){
   if(!P.length){list.innerHTML='<p class="empty">Pega la lista arriba para ver a los participantes.</p>';prog();return}
   list.innerHTML=P.map((p,i)=>{
     const done=!!st.sent[p[1]],n=cap(p[0]);
-    const act=p[2]
-      ?`<a class="send" href="${esc(link(p))}" target="_blank" rel="noopener" data-i="${i}">Enviar</a>`
-      :`<span class="nophone">Sin teléfono</span>${p[3]?`<a class="send mail" href="${esc(mail(p))}" data-i="${i}">Enviar correo</a>`:''}<button class="copy" type="button" data-c="${i}">Copiar</button>`;
+    const act=(p[2]?`<a class="send" href="${esc(link(p))}" target="_blank" rel="noopener" data-i="${i}">WhatsApp</a>`:`<span class="nophone">Sin teléfono</span>`)
+      +(p[3]?`<a class="send mail" href="${esc(mail(p))}" data-i="${i}">Correo</a>`:'')
+      +`<button class="copy" type="button" data-c="${i}">Copiar</button>`;
     return `<div class="row${done?' done':''}"><input type="checkbox" class="ck" data-k="${esc(p[1])}" aria-label="Marcar ${esc(n)} como enviado"${done?' checked':''}><div><div class="nm">${esc(n)}</div><div class="meta"><span>BMS ${esc(p[1])}</span><span>${p[2]?esc(p[2].replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3')):esc(p[3]||'—')}</span></div></div><div class="acts">${act}</div></div>`;
   }).join('');
   prog();
