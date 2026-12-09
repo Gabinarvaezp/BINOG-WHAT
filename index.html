@@ -33,11 +33,16 @@ button,textarea{font:inherit}
 .bar{flex:1 1 260px;height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#fff;border-radius:99px;transition:width .3s}
 .count{font-weight:800;font-size:22px;white-space:nowrap}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center}
+.inv{width:100%;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);display:block}
+.ibtn{margin-top:10px;width:100%;min-height:44px;border:0;border-radius:12px;background:#fff;color:var(--red);font-weight:800;cursor:pointer}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.hgrid aside{max-width:220px}}
 </style>
-<header class="band hd"><div class="wrap">
+<header class="band hd"><div class="wrap hgrid"><div>
   <h1>Bingo Navideño · envío por WhatsApp</h1>
-  <p>11 de diciembre, 11:00 a. m. a 1:00 p. m. Toca “Enviar” en cada persona: se abre WhatsApp con el mensaje listo, con su nombre y su código BMS. Luego marca la casilla.</p>
+  <p>11 de diciembre, 11:00 a. m. a 1:00 p. m. Toca “Enviar” en cada persona: se abre WhatsApp con el mensaje listo, con su nombre, su código BMS y el link de la invitación, que se ve con la imagen. Si además quieres mandar la imagen sola, usa “Copiar imagen” y pégala en el chat (Ctrl+V).</p>
   <div class="prog"><div class="bar"><i id="barFill"></i></div><span class="count" id="count">0 / 0 enviados</span></div>
+</div><aside><img class="inv" src="invitacion.jpg" alt="Invitación al Bingo Navideño"><button class="ibtn" type="button" id="copyImg">Copiar imagen</button></aside>
 </div></header>
 
 <style>
@@ -129,7 +134,7 @@ const DEF=`¡Hola, {nombre}!
 ⚠️ ¡Clave! Ingresa con tu código BMS (*{bms}*) y descarga tu cartón antes del 11 de diciembre.
 
 ¡Alista tu suerte y nos vemos en el bingo! 🎉🍀`;
-const K='tp-bingo-wa-gh-v1';
+const K='tp-bingo-wa-gh-v2';
 const cap=s=>s.trim().toLowerCase().replace(/(^|\s)(\p{L})/gu,(m,a,b)=>a+b.toUpperCase());
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let st={sent:{},tpl:DEF,raw:''};
@@ -171,6 +176,7 @@ list.addEventListener('click',e=>{
 let tm;tpl.addEventListener('input',()=>{st.tpl=tpl.value;save();preview();clearTimeout(tm);tm=setTimeout(render,250)});
 document.getElementById('resetTpl').addEventListener('click',()=>{tpl.value=DEF;st.tpl=DEF;save();preview();render();flash('Mensaje restaurado')});
 document.getElementById('loadList').addEventListener('click',()=>{st.raw=rawEl.value;P=parse(st.raw);save();preview();render();flash(P.length+' participantes cargados')});
+document.getElementById('copyImg').addEventListener('click',async()=>{try{const b=await (await fetch('invitacion.png')).blob();await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);flash('Imagen copiada: pégala en el chat con Ctrl+V')}catch(e){window.open('invitacion.jpg','_blank');flash('Mantén presionada la imagen para guardarla')}});
 document.getElementById('clearAll').addEventListener('click',()=>{st.sent={};save();render()});
 preview();render();
 }
